@@ -1,0 +1,116 @@
+// users.json - User Profile Structure
+{
+  "userId": "user_12345",
+  "username": "TimeTraveler2024",
+  "email": "user@example.com",
+  "createdAt": "2024-10-15T00:00:00Z",
+  "profile": {
+    "level": 42,
+    "totalXP": 4200,
+    "coins": 850,
+    "currentEra": "Medieval Kingdom",
+    "avatarId": "knight_01"
+  },
+  "progress": {
+    "levelsCompleted": [1, 2, 3, 4, 5, "..."],
+    "erasUnlocked": ["Prehistoric Dawn", "Ancient Civilizations", "Medieval Kingdom"],
+    "currentStreak": 7,
+    "lastPlayedDate": "2024-10-15"
+  },
+  "achievements": [
+    {
+      "achievementId": "first_word",
+      "unlockedAt": "2024-10-01T10:00:00Z"
+    },
+    {
+      "achievementId": "time_master",
+      "unlockedAt": "2024-10-10T15:30:00Z"
+    }
+  ],
+  "settings": {
+    "soundEnabled": true,
+    "musicEnabled": true,
+    "vibrationEnabled": true,
+    "notifications": true
+  },
+  "isPremium": false,
+  "premiumPurchaseDate": null
+}
+
+// puzzles.json - Puzzle Data Structure
+{
+  "puzzleId": "medieval_easy_001",
+  "era": "Medieval Kingdom",
+  "difficulty": "easy",
+  "puzzleNumber": 1,
+  "metadata": {
+    "theme": "Castle Life",
+    "estimatedTime": 120,
+    "minWords": 4,
+    "maxWords": 6
+  },
+  "letters": ["K", "N", "I", "G", "H", "T", "C", "A", "S", "L", "E"],
+  "solutions": [
+    {
+      "word": "KNIGHT",
+      "length": 6,
+      "position": {"row": 0, "col": 0},
+      "direction": "horizontal",
+      "cluePosition": 1
+    },
+    {
+      "word": "CASTLE",
+      "length": 6,
+      "position": {"row": 2, "col": 0},
+      "direction": "horizontal",
+      "cluePosition": 2
+    },
+    {
+      "word": "KING",
+      "length": 4,
+      "position": {"row": 0, "col": 0},
+      "direction": "vertical",
+      "cluePosition": 3
+    }
+  ],
+  "bonusWords": ["NIGHT", "SLING", "ASK", "TEA", "NEAT"],
+  "gridLayout": {
+    "rows": 5,
+    "cols": 6,
+    "cells": [
+      ["K", "N", "I", "G", "H", "T"],
+      ["I", "", "", "", "", ""],
+      ["N", "C", "A", "S", "T", "L", "E"],
+      ["G", "", "", "", "", ""],
+      ["", "", "", "", "", ""]
+    ]
+  },
+  "rewards": {
+    "baseCoins": 50,
+    "baseXP": 100,
+    "bonusWordCoins": 10,
+    "timeBonus": 20
+  }
+}
+
+// progress.json - User Progress Tracking
+{
+  "progressId": "prog_12345_medieval_easy_001",
+  "userId": "user_12345",
+  "puzzleId": "medieval_easy_001",
+  "startedAt": "2024-10-15T10:00:00Z",
+  "completedAt": "2024-10-15T10:03:45Z",
+  "status": "completed",
+  "stats": {
+    "timeSpent": 225,
+    "hintsUsed": 2,
+    "wordsFound": 5,
+    "bonusWordsFound": ["NIGHT", "NEAT"],
+    "attempts": 1
+  },
+  "rewards": {
+    "coinsEarned": 70,
+    "xpEarned": 120,
+    "bonusApplied": true
+  }
+}

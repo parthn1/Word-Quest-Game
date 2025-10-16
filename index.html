@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Word Quest - Journey Through Time</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Top Banner Ad Placeholder -->
+    <div id="top-banner-ad" class="ad-banner-top">
+        <div class="ad-placeholder">
+            [Top Banner Ad 320x50]
+            <span class="ad-label">Advertisement</span>
+        </div>
+    </div>
+
+    <!-- Main Game Container -->
+    <div id="game-container">
+        <!-- Header -->
+        <header class="game-header">
+            <div class="header-item">
+                <span class="icon">⏱️</span>
+                <span id="timer">0:00</span>
+            </div>
+            <div class="header-item center">
+                <span id="current-era">Medieval Kingdom</span>
+                <div class="level-indicator">Level <span id="level-number">1</span></div>
+            </div>
+            <div class="header-item">
+                <span class="icon">💰</span>
+                <span id="coin-count">50</span>
+            </div>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+            </div>
+            <span class="progress-text"><span id="words-found">0</span> / <span id="total-words">5</span> words</span>
+        </div>
+
+        <!-- Crossword Grid -->
+        <div id="crossword-grid" class="crossword-grid">
+            <!-- Grid will be generated dynamically -->
+        </div>
+
+        <!-- Letter Circle -->
+        <div id="letter-circle-container">
+            <canvas id="letter-circle" width="350" height="350"></canvas>
+            <div id="current-word" class="current-word"></div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button id="hint-btn" class="btn-action" title="Reveal a letter (10 coins)">
+                <span class="icon">💡</span>
+                <span class="label">Hint</span>
+                <span class="cost">10</span>
+            </button>
+            <button id="shuffle-btn" class="btn-action" title="Shuffle letters (Free)">
+                <span class="icon">🔀</span>
+                <span class="label">Shuffle</span>
+                <span class="cost">Free</span>
+            </button>
+            <button id="reveal-btn" class="btn-action" title="Reveal word (50 coins)">
+                <span class="icon">👁️</span>
+                <span class="label">Reveal</span>
+                <span class="cost">50</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Interstitial Ad Modal (Hidden) -->
+    <div id="interstitial-modal" class="modal" style="display: none;">
+        <div class="modal-content ad-interstitial">
+            <div class="ad-header">
+                <span class="ad-label">Advertisement</span>
+                <button id="skip-ad-btn" class="btn-skip" disabled>
+                    Skip in <span id="ad-timer">5</span>s
+                </button>
+            </div>
+            <div class="ad-placeholder-large">
+                [Interstitial Ad Placeholder]
+                <p>Full Screen Ad Would Display Here</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Level Complete Modal (Hidden) -->
+    <div id="complete-modal" class="modal" style="display: none;">
+        <div class="modal-content celebration">
+            <div class="stars">⭐⭐⭐</div>
+            <h2>Level Complete!</h2>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">Time</span>
+                    <span class="stat-value" id="complete-time">2:34</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Words Found</span>
+                    <span class="stat-value"><span id="complete-words">5</span>/5</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Bonus Words</span>
+                    <span class="stat-value" id="bonus-words">3</span>
+                </div>
+            </div>
+            <div class="rewards">
+                <div class="reward-item">
+                    <span class="icon">💰</span>
+                    <span class="amount">+<span id="coins-earned">50</span></span>
+                </div>
+                <div class="reward-item">
+                    <span class="icon">⭐</span>
+                    <span class="amount">+<span id="xp-earned">100</span></span>
+                </div>
+            </div>
+            <div class="modal-buttons">
+                <button id="next-level-btn" class="btn-primary">
+                    ▶️ Next Level
+                </button>
+                <button id="watch-reward-ad-btn" class="btn-secondary">
+                    📺 Watch Ad for 2× Coins
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reward Ad Modal (Hidden) -->
+    <div id="reward-ad-modal" class="modal" style="display: none;">
+        <div class="modal-content reward-prompt">
+            <h3>🎁 Get Rewards!</h3>
+            <p>Watch a short video to receive:</p>
+            <ul class="reward-list">
+                <li>💰 100 Bonus Coins</li>
+                <li>💡 3 Free Hints</li>
+            </ul>
+            <div class="ad-placeholder-medium">
+                [Rewarded Video Ad]
+            </div>
+            <div class="modal-buttons">
+                <button id="start-reward-ad-btn" class="btn-primary">
+                    📺 Watch Now
+                </button>
+                <button id="cancel-reward-btn" class="btn-text">
+                    No Thanks
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
